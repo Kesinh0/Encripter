@@ -5,6 +5,7 @@ import "./App.css";
 import { useRef } from "react";
 import xor_Encrypt from "./Xor-Encrypt";
 import xorDecrypt from "./Xor-Decrypt";
+import randomstring from "./random";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Box from "@mui/material/Box";
@@ -56,12 +57,17 @@ function App() {
             inputRef={inputStringRef}
             placeholder="Enter string to encrypt"
             fullWidth
+            margin="normal"
           />
+          <p align="left">Key:</p>
           <Input
             inputRef={keyRef}
             placeholder="Enter key"
             fullWidth
+            margin="dense"
+            defaultValue={randomstring(16)}
           />
+          
           <button 
             type="button"
           onClick={() => {
@@ -70,6 +76,7 @@ function App() {
             const encrypted = xor_Encrypt(inputString, key);
             outputRef.current.value = encrypted;
           }}>Encrypt</button>
+          
           <Input
             inputRef={outputRef}
             placeholder="Encrypted output will appear here"
@@ -93,6 +100,7 @@ function App() {
             placeholder="Enter key"
             fullWidth
           />
+          
           <button 
             type="button"
             onClick={() => {
@@ -104,6 +112,7 @@ function App() {
           >
             Decrypt
           </button>
+          
           <Input
             inputRef={outputRef2}
             placeholder="Decrypted output will appear here"
